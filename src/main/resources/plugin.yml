@@ -1,0 +1,32 @@
+name: SurvivalMine
+version: '1.0'
+main: com.survivalmine.SurvivalMine
+api-version: '1.21'
+commands:
+  menu:
+    description: Меню сервера
+  setspawn:
+    description: Установить спавн
+  spawn:
+    description: Телепорт на спавн
+  ah:
+    description: Аукцион
+    aliases: [auction]
+  deneg:
+    description: Выдать деньги (op)
+    usage: /deneg <ник> <сумма>
+  bal:
+    description: Баланс
+    aliases: [money, balance]
+  pay:
+    description: Перевести деньги
+  rtp:
+    description: Случайный телепорт
+  kit:
+    description: Киты
+  fly:
+    description: Полёт (Феникс+)
+  rank:
+    description: Выдать ранг (консоль/Владелец)
+  smhelp:
+    description: Список команд
