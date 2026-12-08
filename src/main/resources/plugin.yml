@@ -26,7 +26,9 @@ commands:
     description: Киты
   fly:
     description: Полёт (Феникс+)
-  rank:
-    description: Выдать ранг (консоль/Владелец)
+  rangvubor:
+    description: Выдать ранг
+    usage: /rangvubor <ник> <ранг>
+    aliases: [rank]
   smhelp:
     description: Список команд

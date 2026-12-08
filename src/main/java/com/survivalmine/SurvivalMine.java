@@ -108,7 +108,7 @@ public class SurvivalMine extends JavaPlugin implements Listener {
     static final String MENU_NAME = "§aМеню сервера";
     static final List<String> KITS = List.of("start", "waxter", "phoenix");
     static final Set<String> ADMIN_BLOCKED = Set.of("ban", "ban-ip", "banip", "pardon", "pardon-ip", "unban",
-            "banlist", "op", "deop", "stop", "rank");
+            "banlist", "op", "deop", "stop", "rangvubor", "rank");
 
     private File dataFile;
     private File ahFile;
@@ -655,15 +655,16 @@ public class SurvivalMine extends JavaPlugin implements Listener {
             return true;
         }
 
-        if (c.equals("rank")) {
+        if (c.equals("rangvubor")) {
             boolean ok = sender instanceof ConsoleCommandSender
-                    || (sender instanceof Player sp && rank(sp.getUniqueId()) == Rank.OWNER);
+                    || (sender instanceof Player sp && (rank(sp.getUniqueId()) == Rank.OWNER
+                    || (sp.isOp() && rank(sp.getUniqueId()) != Rank.ADMIN)));
             if (!ok) {
-                sender.sendMessage("§cРанги выдаёт только консоль или Владелец.");
+                sender.sendMessage("§cРанги выдаёт только консоль, Владелец или главный op.");
                 return true;
             }
             if (args.length < 2) {
-                sender.sendMessage("§e/rank <ник> <player|shakhter|phoenix|admin|owner>");
+                sender.sendMessage("§e/rangvubor <ник> <player|shakhter|phoenix|admin|owner>");
                 return true;
             }
             Rank r = Rank.of(args[1]);
@@ -869,7 +870,7 @@ public class SurvivalMine extends JavaPlugin implements Listener {
                 p.sendMessage("§f/bal [ник]§7, §f/pay <ник> <сумма>§7, §f/kit [имя]");
                 if (myRank.ordinal() >= Rank.PHOENIX.ordinal()) p.sendMessage("§f/fly");
                 if (p.isOp()) p.sendMessage("§f/setspawn§7, §f/deneg <ник> <сумма>");
-                if (myRank == Rank.OWNER) p.sendMessage("§f/rank <ник> <ранг>");
+                if (p.isOp() && myRank != Rank.ADMIN) p.sendMessage("§f/rangvubor <ник> <ранг>");
                 return true;
             }
             default:
@@ -882,9 +883,9 @@ public class SurvivalMine extends JavaPlugin implements Listener {
         List<String> out = new ArrayList<>();
         String c = cmd.getName().toLowerCase();
         String cur = args.length > 0 ? args[args.length - 1].toLowerCase() : "";
-        if (args.length == 1 && (c.equals("deneg") || c.equals("pay") || c.equals("bal") || c.equals("rank"))) {
+        if (args.length == 1 && (c.equals("deneg") || c.equals("pay") || c.equals("bal") || c.equals("rangvubor"))) {
             for (Player p : Bukkit.getOnlinePlayers()) out.add(p.getName());
-        } else if (args.length == 2 && c.equals("rank")) {
+        } else if (args.length == 2 && c.equals("rangvubor")) {
             for (Rank r : Rank.values()) out.add(r.key);
         } else if (args.length == 1 && c.equals("kit")) {
             out.addAll(KITS);
